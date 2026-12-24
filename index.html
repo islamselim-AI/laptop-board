@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="styles.css?v=4">
-<link rel="stylesheet" href="laptops.css?v=5">
+<link rel="stylesheet" href="laptops.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="a11y.skip">تخطَّ إلى المحتوى</a>
@@ -55,7 +55,7 @@
         <div class="jobs-hero-copy">
           <p class="eyebrow" data-i18n="ws.eyebrow">آخر فحص: 22 ديسمبر 2026</p>
           <h1 data-i18n="ws.h1">محطات العمل المتنقلة</h1>
-          <p class="lead" data-i18n="ws.lead">HP ZBook Fury وZBook Studio وZBook Power، وDell Precision، وThinkPad P، من متاجر وأفراد في مصر والسعودية والإمارات. كل كارت فيه البائع والسعر وتاريخ الفحص ولينك الإعلان، والمواصفات منقولة كلام البائع مش مواصفات مؤكدة.</p>
+          <p class="lead" data-i18n="ws.lead">HP ZBook Fury / Studio / Power، Dell Precision، ThinkPad P — من متاجر وأفراد في مصر والسعودية والإمارات. كل كارت فيه البائع والسعر وتاريخ الفحص ولينك الإعلان، والمواصفات منقولة كلام البائع مش مواصفات مؤكدة.</p>
         </div>
         <aside class="jobs-hero-card">
           <p class="hero-card-title" data-i18n="hero.title">قاعدة السوق اللي بيتقاس عليها</p>
@@ -123,8 +123,26 @@
 </footer>
 
 <script src="data.js?v=4"></script>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 <script data-goatcounter="https://islamselim-laptops.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
+<script>
+(function(){
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var card=null,sx=0,sy=0,active=false;
+  function t(e){return e.target&&e.target.closest?e.target.closest('.job-card, .org-card'):null;}
+  document.addEventListener('pointerdown',function(e){var c=t(e); if(!c) return; card=c; sx=e.clientX; sy=e.clientY; active=false;});
+  document.addEventListener('pointermove',function(e){
+    if(!card) return;
+    var dx=e.clientX-sx, dy=e.clientY-sy;
+    if(!active && Math.abs(dx)+Math.abs(dy)>8){active=true; card.classList.add('is-tilting');}
+    if(!active) return;
+    var ry=Math.max(-2.2,Math.min(2.2,dx/28)), rx=Math.max(-1.6,Math.min(1.6,-dy/34));
+    card.style.transform='perspective(900px) rotateX('+rx+'deg) rotateY('+ry+'deg) translateY(-3px) scale(1.004)';
+  });
+  function end(){ if(card){card.classList.remove('is-tilting'); card.style.transform=''; card=null; active=false;} }
+  ['pointerup','pointercancel','pointerleave','blur'].forEach(function(k){document.addEventListener(k,end);});
+})();
+</script>
 </body>
 </html>
