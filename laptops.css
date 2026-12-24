@@ -303,3 +303,52 @@ html[lang="ar"] .price-main{font-size:24px}
 [data-page="gaming"] .job-card.is-ruled::before,
 [data-page="consumer"] .job-card.is-ruled::before,
 [data-page="business"] .job-card.is-ruled::before{background:linear-gradient(180deg,var(--sky),var(--pink))}
+
+/* ===== card depth, spacing and motion ===== */
+:root{--lift:0 3px 0 rgba(10,31,60,.05),0 18px 38px -14px rgba(10,31,60,.28),0 2px 6px rgba(10,31,60,.06)}
+.job-list,.org-list{gap:38px}
+.group{margin-bottom:34px}
+.group-head{margin:30px 0 6px}
+.job-card,.org-card{
+  border:1px solid #DEE8F3;
+  background:linear-gradient(180deg,#FFFFFF 0%,#FBFDFF 62%,#F6FAFE 100%);
+  box-shadow:var(--lift);
+  transform:translateZ(0);
+  transition:transform .38s cubic-bezier(.2,.8,.25,1),box-shadow .38s cubic-bezier(.2,.8,.25,1),border-color .3s ease;
+  animation:cardIn .34s cubic-bezier(.2,.8,.25,1) both;
+}
+.job-card::after,.org-card::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,0) 38%);
+  opacity:.55;
+}
+.job-card:hover,.org-card:hover{
+  transform:translateY(-5px) perspective(1100px) rotateX(1.1deg);
+  box-shadow:0 4px 0 rgba(10,31,60,.05),0 26px 48px -16px rgba(10,31,60,.34),0 2px 8px rgba(10,31,60,.08);
+  border-color:#CFE2F4;
+}
+.job-card:active,.org-card:active{transform:translateY(-2px) scale(.998)}
+.job-card.is-tilting,.org-card.is-tilting{transition:transform .08s linear;box-shadow:0 8px 0 rgba(10,31,60,.05),0 30px 54px -18px rgba(10,31,60,.36)}
+.job-card.is-pick:hover{box-shadow:0 4px 0 rgba(236,72,153,.08),0 26px 50px -16px rgba(236,72,153,.32)}
+.job-body:not([hidden]){animation:bodyIn .26s ease both}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px) scale(.995)}to{opacity:1;transform:none}}
+@keyframes bodyIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.stat-tile,.jobs-hero-card{box-shadow:var(--lift)}
+@media (prefers-reduced-motion:reduce){
+  .job-card,.org-card{animation:none;transition:none}
+  .job-card:hover,.org-card:hover{transform:none}
+  .job-body:not([hidden]){animation:none}
+}
+@media (max-width:760px){
+  .job-list,.org-list{gap:22px}
+  .group{margin-bottom:26px}
+  .job-card:hover,.org-card:hover{transform:none;box-shadow:var(--lift)}
+}
+
+/* group count badge: solid, readable */
+.group-count{background:var(--navy);color:#fff;font-size:14px;padding:3px 12px;min-width:30px;text-align:center;box-shadow:0 4px 10px rgba(10,31,60,.18)}
+
+/* inter-card spacing lives on the group column */
+.group{display:flex;flex-direction:column;gap:38px}
+.group-head{margin:12px 0 2px}
+@media (max-width:760px){ .group{gap:22px} }
