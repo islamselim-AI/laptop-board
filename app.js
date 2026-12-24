@@ -14,7 +14,7 @@ const T = {
   'nav.mine': { ar: 'خاصتي', en: 'My shortlist' },
   'ws.eyebrow': { ar: 'آخر فحص: 22 ديسمبر 2026', en: 'Checked 22 December 2026' },
   'ws.h1': { ar: 'محطات العمل المتنقلة', en: 'Mobile workstations' },
-  'ws.lead': { ar: 'HP ZBook Fury وZBook Studio وZBook Power، وDell Precision، وThinkPad P، من متاجر وأفراد في مصر والسعودية والإمارات. كل كارت فيه البائع والسعر وتاريخ الفحص ولينك الإعلان، والمواصفات منقولة كلام البائع مش مواصفات مؤكدة.', en: 'ZBook Fury, Studio and Power, Dell Precision and ThinkPad P, from shops and private sellers in Egypt, Saudi Arabia and the UAE. Every card carries the seller, the price, the date checked and the listing link. The specs are the seller\u2019s claims, not confirmed by us.' },
+  'ws.lead': { ar: 'HP ZBook Fury / Studio / Power، Dell Precision، ThinkPad P — من متاجر وأفراد في مصر والسعودية والإمارات. كل كارت فيه البائع والسعر وتاريخ الفحص ولينك الإعلان، والمواصفات منقولة كلام البائع مش مواصفات مؤكدة.', en: 'ZBook Fury, Studio and Power, Dell Precision and ThinkPad P, from shops and private sellers in Egypt, Saudi Arabia and the UAE. Every card carries the seller, the price, the date checked and the listing link. The specs are the seller\u2019s claims, not confirmed by us.' },
   'hero.title': { ar: 'قاعدة السوق اللي بيتقاس عليها', en: 'The bar the market is read against' },
   'hero.c1': { ar: 'i7/i9 جيل عاشر أو أحدث', en: 'i7/i9, 10th gen or newer' },
   'hero.c2': { ar: 'معالج H مش U', en: 'H-series, not U' },
@@ -131,7 +131,7 @@ const MARKETS = [
   { key: 'sa', label: 'f.sa' },
   { key: 'ae', label: 'f.ae' }
 ];
-const FLAG = { eg: '🇪🇬', sa: '🇸🇦', ae: '🇦🇪' };
+const FLAG = { eg: '', sa: '', ae: '' };
 const SORTS = [
   { key: 'default', label: 'f.sortDefault' },
   { key: 'priceAsc', label: 'f.priceAsc' },
@@ -149,7 +149,7 @@ function card(c) {
   const ruled = isRuled(c);
   const inCeiling = egp(c) <= CEIL;
   const tags = [
-    chip(FLAG[c.m] + ' ' + T['f.' + c.m][lang], 'chip-market'),
+    chip((FLAG[c.m] ? FLAG[c.m] + ' ' : '') + T['f.' + c.m][lang], 'chip-market'),
     chip(T['tc.' + c.tc][lang], c.tc === 'y' ? 'chip-touch' : c.tc === 'n' ? 'chip-notouch' : 'chip-unstated'),
     chip(T['st.' + c.st][lang], c.st === 'in' ? 'chip-in' : c.st === 'out' ? 'chip-out' : 'chip-unstated'),
     c.tc === 'y' && c.st === 'in' && !ruled ? chip(inCeiling ? T['lbl.ceiling'][lang] : T['lbl.above'][lang], 'chip-ok') : ''
