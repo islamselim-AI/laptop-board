@@ -1,6 +1,8 @@
 /* Laptop market board — Arabic/English, price bands, market filter, generation sort. */
 const CARS = window.CARS || [];
-const FX = window.FX, CEIL = window.CEILING, FX_DATE = window.FX_DATE;
+const FX = window.FX, CEIL = window.CEILING, FX_DATE = window.FX_DATE, SV = window.SURVEY;
+const svLabel = (lang) => SV[lang];
+const svShort = (lang) => SV[lang + 'Short'];
 
 const T = {
   'a11y.skip': { ar: 'تخطَّ إلى المحتوى', en: 'Skip to content' },
@@ -12,7 +14,7 @@ const T = {
   'nav.con': { ar: 'عادية ودراسة', en: 'Everyday' },
   'nav.game': { ar: 'جيمنج', en: 'Gaming' },
   'nav.mine': { ar: 'خاصتي', en: 'My shortlist' },
-  'ws.eyebrow': { ar: 'آخر فحص: 22 ديسمبر 2026', en: 'Checked 22 December 2026' },
+  'ws.eyebrow': { ar: 'آخر فحص: ' + SV.ar, en: 'Checked ' + SV.en },
   'ws.h1': { ar: 'محطات العمل المتنقلة', en: 'Mobile workstations' },
   'ws.lead': { ar: 'HP ZBook Fury / Studio / Power، Dell Precision، ThinkPad P — من متاجر وأفراد في مصر والسعودية والإمارات. كل كارت فيه البائع والسعر وتاريخ الفحص ولينك الإعلان، والمواصفات منقولة كلام البائع مش مواصفات مؤكدة.', en: 'ZBook Fury, Studio and Power, Dell Precision and ThinkPad P, from shops and private sellers in Egypt, Saudi Arabia and the UAE. Every card carries the seller, the price, the date checked and the listing link. The specs are the seller\u2019s claims, not confirmed by us.' },
   'hero.title': { ar: 'قاعدة السوق اللي بيتقاس عليها', en: 'The bar the market is read against' },
@@ -33,7 +35,7 @@ const T = {
   'mine.h1': { ar: 'خاصتي: اللي يعدّي شرطي', en: 'My shortlist: what clears the bar' },
   'mine.lead': { ar: 'نفس كروت الوركستشن، مفلترة على تاتش + معالج H جيل عاشر أو أحدث + متوفر. اللي فاضل فوق السقف ظاهر تحت عشان تشوف أقرب حاجة.', en: 'The same workstation cards, filtered to touch + H-series 10th gen or newer + in stock. Anything above the ceiling stays visible below, so the nearest option is still in view.' },
   'mine.note': { ar: 'الأرقام بالجنيه محوّلة تقديريًا بسعر 22 ديسمبر 2026 (1 ريال = 14.38 جنيه، 1 درهم = 14.69 جنيه). السعر اللي على الكارت هو سعر الإعلان بعملته، من غير شحن أو جمارك.', en: 'EGP figures are an indicative conversion at 22 December 2026 rates (SAR 1 = EGP 14.38, AED 1 = EGP 14.69). The price on the card is the listing price in its own currency, with no shipping or customs added.' },
-  'foot.left': { ar: 'كل سعر ومواصفة هنا منقولة من صفحة البائع يوم 22 ديسمبر 2026.', en: 'Every price and spec here was read from the seller page on 22 December 2026.' },
+  'foot.left': { ar: 'كل سعر ومواصفة هنا منقولة من صفحة البائع بين 22 و26 ديسمبر 2026.', en: 'Every price and spec here was read from the seller page between 22 and 26 December 2026.' },
   'foot.right': { ar: 'الأسعار بتتغير والمخزون بيخلص: أكّد مع البائع قبل ما تدفع.', en: 'Prices move and stock runs out: confirm with the seller before paying.' },
   'f.market': { ar: 'السوق', en: 'Market' },
   'f.all': { ar: 'التلاتة', en: 'All three' },
@@ -171,7 +173,7 @@ function card(c) {
     '<div class="job-fact"><span class="f-label">' + esc(T['lbl.seller'][lang]) + '</span><span class="f-value">' + esc(c.s) + '</span></div>' +
     '<div class="job-fact"><span class="f-label">' + esc(T['lbl.cond'][lang]) + '</span><span class="f-value">' + esc(T['cd.' + c.cd][lang]) + '</span></div>' +
     '<div class="job-fact"><span class="f-label">' + esc(T['lbl.warranty'][lang]) + '</span><span class="f-value">' + esc(c.w || (lang === 'ar' ? 'مش مذكور' : 'Not stated')) + '</span></div>' +
-    '<div class="job-fact"><span class="f-label">' + esc(T['lbl.checked'][lang]) + '</span><span class="f-value">' + esc(FX_DATE) + '</span></div>' +
+    '<div class="job-fact"><span class="f-label">' + esc(T['lbl.checked'][lang]) + '</span><span class="f-value">' + esc(svLabel(lang)) + '</span></div>' +
     '</dl>' +
     '<div class="verify-box"><p class="verify-title">' + esc(T['lbl.verify'][lang]) + '</p><ul class="verify-list">' +
     ['v1', 'v2', 'v3', 'v4', 'v5', 'v6'].map((k) => '<li>' + esc(T[k][lang]) + '</li>').join('') + '</ul></div>' +
@@ -255,7 +257,7 @@ function renderStats(id, list) {
   el(id).innerHTML = tile(live.length + ' / ' + list.length, T['lbl.count'][lang] + ' — ' + (lang === 'ar' ? 'مطابق' : 'matching')) +
     tile(picks.length, T['lbl.picksCount'][lang]) +
     tile(cheapest ? money(cheapest.p) + ' ' + curLabel(cheapest.cu) : '—', T['lbl.cheapestTouch'][lang]) +
-    '<div class="stat-tile"><span class="stat-num stat-date">' + (lang === 'ar' ? '22 ديسمبر' : '22 Dec') + '</span><span class="stat-label">' + esc(T['lbl.checked'][lang]) + ' 2026</span></div>';
+    '<div class="stat-tile"><span class="stat-num stat-date">' + svShort(lang) + '</span><span class="stat-label">' + esc(T['lbl.checked'][lang]) + ' 2026</span></div>';
 }
 
 /* ---------- render ---------- */
