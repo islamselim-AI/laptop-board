@@ -3,7 +3,7 @@
    st: in / out / unk.  Specs are seller claims, never confirmed by us. */
 window.FX = { SAR: 14.3827, AED: 14.6863, EGP: 1 };
 window.FX_DATE = '2026-12-22';
-window.SURVEY = { ar: '22–31 ديسمبر 2026', en: '22-31 December 2026', arShort: '22–31 ديسمبر', enShort: '22-31 Dec' };
+window.SURVEY = { ar: '22 ديسمبر 2026 – 1 يناير 2027', en: '22 December 2026 - 1 January 2027', arShort: '22 ديسمبر – 1 يناير', enShort: '22 Dec - 1 Jan' };
 window.CEILING = 29999;
 
 window.CARS = [
@@ -121,4 +121,10 @@ window.CARS.push(
 {i:'sa-revibe-eb840g9',t:'business',m:'sa',s:'Revibe — السعودية',mo:'HP EliteBook 840 G9',c:'i7-12th',g:12,k:'U',r:'8GB',h:'256GB',v:'Intel',d:'14"',tc:'u',p:3289,cu:'SAR',st:'in',cd:'renewed',w:'12 شهر',u:'https://sa.revibe.me/en/products/hp-elitebook-840-g9-core-i7-12th-gen',n:'ضمان 12 شهر ورجوع 10 أيام، بس أغلى من مارايا بـ8 جيجا بس.',ne:'12-month warranty and 10-day returns, but dearer than Maraya with only 8GB.'},
 {i:'sa-amz-eb840g9',t:'business',m:'sa',s:'Amazon.sa',mo:'HP EliteBook 840 G9',c:'i5-1235U',g:12,k:'U',r:'16GB',h:'512GB',v:'Iris Xe',d:'14" FHD',tc:'n',p:2362,cu:'SAR',st:'in',cd:'renewed',w:'',u:'https://www.amazon.sa/-/en/HP-EliteBook-840-G9-Deca-CoreTM/dp/B0CMR3MMG8',n:'العنوان نفسه بيقول Touchless — يعني مش تاتش. الشراكات بتقول مجدّد.',ne:'The title itself says touchless, so this one is not touch. Reviews describe it as renewed.'},
 {i:'sa-labeb-eb840g9',t:'business',m:'sa',s:'Labeb — السعودية',mo:'HP EliteBook 840 G9 (مجدّد)',c:'i7-12th',g:12,k:'U',r:'16GB',h:'512GB',v:'Intel',d:'14"',tc:'u',p:2339,cu:'SAR',st:'unk',cd:'renewed',w:'',u:'https://sa.labeb.com/en/pc/renewed-hp-elitebook-840-g9-12th-gen-core-i7-16gb-ram-512gb-ssd-14-inch-windows-11-pro-405916',n:'أرخص 16/512 مجدّد في السعودية، بس الصفحة مش كاتبة التوفر.',ne:'The cheapest renewed 16GB/512GB in Saudi, but the page does not state stock.'}
+);
+
+window.CARS.push(
+/* ---------- the 25k class, checked 1 Jan 2027 ---------- */
+{i:'eg-gict-studiog7',value:true,t:'workstations',m:'eg',s:'GICT Store — العاشر من رمضان',mo:'HP ZBook Studio 15 G7',c:'i7-10850H',g:10,k:'H',r:'32GB',h:'512GB',v:'Quadro T2000 4GB',d:'15.6" FHD',tc:'u',p:27800,cu:'EGP',st:'in',cd:'used',w:'',u:'https://gict-eng.com/shop/hp-zbook-studio-15-g7-2/',n:'الأفضل قيمة في فئة ٢٥ ألف: 32 جيجا رام وكارت T2000 بـ27,800 من متجر في العاشر من رمضان. التاتش غير مؤكد — اسأل قبل ما تروح.',ne:'Best value in the 25k class: 32GB and a T2000 at 27,800 from a shop in 10th of Ramadan City. Touch is not confirmed, so ask first.'},
+{i:'eg-dz-furyg8-4kt',cheap:true,t:'workstations',m:'eg',s:'دوبيزل — مكرّم عبيد، القاهرة',mo:'HP ZBook Fury G8 4K Touch',c:'i7-11850H',g:11,k:'H',r:'32GB',h:'512GB',v:'RTX A2000 4GB',d:'15.6" 4K touch',tc:'y',p:35000,cu:'EGP',st:'in',cd:'used',w:'فاتورة + 6 شهور',u:'https://www.dubizzle.com.eg/en/ad/hp-zbook-fury-g8-4k-touch-ID209637098.html',n:'أرخص Fury جيل 11 تاتش 4K بلغناها: 35,000 بفاتورة وضمان 6 شهور — أقل من اللي شفته بـ1,500.',ne:'The cheapest 11th gen 4K touch Fury we have: 35,000 with an invoice and a 6 month warranty, 1,500 under the one he saw.'}
 );
