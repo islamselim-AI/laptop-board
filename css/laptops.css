@@ -352,3 +352,18 @@ html[lang="ar"] .price-main{font-size:24px}
 .group{display:flex;flex-direction:column;gap:38px}
 .group-head{margin:12px 0 2px}
 @media (max-width:760px){ .group{gap:22px} }
+
+/* ===== the 25k class: value and best-price badges ===== */
+.value-badge{
+  display:inline-block;font-size:13px;font-weight:800;border-radius:999px;padding:4px 12px;
+  color:#fff;background:linear-gradient(90deg,#1D4ED8,#2563EB);
+  box-shadow:0 6px 16px rgba(29,78,216,.28);white-space:nowrap;
+}
+.cheap-badge{
+  display:inline-block;font-size:13px;font-weight:800;border-radius:999px;padding:4px 12px;
+  color:#fff;background:linear-gradient(90deg,#B91C1C,#DC2626);
+  box-shadow:0 6px 16px rgba(220,38,38,.28);white-space:nowrap;
+}
+.fchip-25{border-color:#BFD3F8;color:#1D4ED8}
+.fchip-25.is-on{background:linear-gradient(90deg,#1D4ED8,#2563EB);color:#fff}
+@media (max-width:760px){ .value-badge,.cheap-badge{font-size:12px;padding:3px 10px} }
