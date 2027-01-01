@@ -73,6 +73,9 @@ const T = {
   'v6': { ar: 'حالة البطارية ونسبة الاستهلاك', en: 'Battery health and cycle count' },
   'lbl.specs': { ar: 'المواصفات كما كتبها البائع', en: 'Specs as the seller wrote them' },
   'lbl.pick': { ar: 'اختيار إسلام', en: 'Islam\u2019s pick' },
+  'lbl.value': { ar: 'الأفضل قيمة', en: 'Best value' },
+  'lbl.cheap': { ar: 'أفضل سعر', en: 'Best price' },
+  'f.b25': { ar: 'فئة ٢٥ ألف', en: '25k class' },
   'lbl.pickWhy': { ar: 'من اللي أنا شخصيًا كنت هشتريه: تاتش + H + جيل 10 أو أحدث + متوفر', en: 'One he would buy himself: touch + H-series + 10th gen or newer + in stock' },
   'lbl.ruled': { ar: 'سبب الاستبعاد', en: 'Why it is ruled out' },
   'lbl.star': { ar: 'أهم', en: 'Important' },
@@ -105,7 +108,7 @@ const money = (n) => Math.round(n).toLocaleString('en-US');
 const curLabel = (cu) => (cu === 'EGP' ? (lang === 'ar' ? 'جنيه' : 'EGP') : cu);
 
 /* ---------- state ---------- */
-const state = { market: 'all', band: 'all', sort: 'default', picks: false, showRuled: true };
+const state = { market: 'all', band: 'all', sort: 'default', picks: false, showRuled: true, b25: false };
 const STORE_KEY = 'laptop-board.v1';
 let marks = {};
 try { marks = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { marks = {}; }
@@ -166,6 +169,8 @@ function card(c) {
     '<p class="spec-line"><b>' + esc(c.c) + '</b> · ' + esc(c.r) + ' · ' + esc(c.h) + ' · ' + esc(c.v) + ' · ' + esc(c.d) + '</p>' +
     (tags ? '<div class="job-tags">' + tags + '</div>' : '') +
     (c.pick ? '<div class="job-tags"><span class="pick-badge">★ ' + esc(T['lbl.pick'][lang]) + '</span></div>' : '') +
+    (c.value ? '<div class="job-tags"><span class="value-badge">' + esc(T['lbl.value'][lang]) + '</span></div>' : '') +
+    (c.cheap ? '<div class="job-tags"><span class="cheap-badge">' + esc(T['lbl.cheap'][lang]) + '</span></div>' : '') +
     '</div>';
 
   const body = '<p class="job-why"><b>' + esc(T['lbl.specs'][lang]) + ': </b>' + esc(tr({ ar: c.n, en: c.ne || c.n })) + '</p>' +
@@ -227,6 +232,7 @@ function passFilters(c, ignoreBand) {
   if (state.market !== 'all' && c.m !== state.market) return false;
   if (!ignoreBand && state.band !== 'all' && bandOf(c) !== state.band) return false;
   if (state.picks && !c.pick) return false;
+  if (state.b25 && !(c.m === 'eg' && egp(c) >= 22000 && egp(c) <= 29999)) return false;
   if (!state.showRuled && isRuled(c)) return false;
   return true;
 }
@@ -240,7 +246,8 @@ function renderFilters() {
     }).join('');
   el('bandRow').innerHTML = '<span class="filter-label">' + esc(T['f.band'][lang]) + '</span>' +
     '<button type="button" class="fchip' + (state.band === 'all' ? ' is-on' : '') + '" data-f="band" data-v="all">' + esc(T['f.anyband'][lang]) + '</button>' +
-    BANDS.map((b) => '<button type="button" class="fchip' + (state.band === b.key ? ' is-on' : '') + '" data-f="band" data-v="' + b.key + '">' + esc(T[b.label][lang]) + '</button>').join('');
+    BANDS.map((b) => '<button type="button" class="fchip' + (state.band === b.key ? ' is-on' : '') + '" data-f="band" data-v="' + b.key + '">' + esc(T[b.label][lang]) + '</button>').join('') +
+    '<button type="button" class="fchip fchip-25' + (state.b25 ? ' is-on' : '') + '" data-f="b25" data-v="1">' + esc(T['f.b25'][lang]) + '<span class="n">' + CARS.filter((c) => { const v = egp(c); return c.m === 'eg' && v >= 22000 && v <= 29999; }).length + '</span></button>';
   el('sortRow').innerHTML = '<span class="filter-label">' + esc(T['f.sort'][lang]) + '</span>' +
     SORTS.map((s) => '<button type="button" class="fchip' + (state.sort === s.key ? ' is-on' : '') + '" data-f="sort" data-v="' + s.key + '">' + esc(T[s.label][lang]) + '</button>').join('') +
     '<button type="button" class="fchip fchip-pick' + (state.picks ? ' is-on' : '') + '" data-f="picks" data-v="1">' + esc(T['f.picks'][lang]) + '<span class="n">' + CARS.filter((c) => c.pick).length + '</span></button>' +
@@ -295,6 +302,7 @@ document.addEventListener('click', (ev) => {
     const kind = f.dataset.f, v = f.dataset.v;
     if (kind === 'market') state.market = v;
     if (kind === 'band') state.band = v;
+    if (kind === 'b25') state.b25 = !state.b25;
     if (kind === 'sort') state.sort = v;
     if (kind === 'picks') state.picks = !state.picks;
     if (kind === 'ruled') state.showRuled = !state.showRuled;
